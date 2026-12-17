@@ -30,7 +30,8 @@ label{font-weight:700;font-size:15px;display:block;margin:12px 0 4px}
 .box{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--teal)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stack{display:grid;gap:12px}
-.tiles{display:flex;gap:.12em;flex-wrap:wrap}
+.tiles{display:flex;gap:.12em;flex-wrap:nowrap;justify-content:center}
+.tv>div{font-size:clamp(22px,4.5vw,44px)!important}
 .tl{position:relative;display:grid;place-items:center;width:1.15em;aspect-ratio:1;background:var(--tile);color:var(--tink);border-radius:.12em;font:1em/1 "DM Serif Display",Georgia,serif;box-shadow:0 .08em 0 #b99d63,0 .12em .2em #0003}
 .tl:nth-child(even){transform:rotate(-3deg)}.tl:nth-child(odd){transform:rotate(2deg)}
 .tl sub{position:absolute;right:.12em;bottom:.08em;font:600 .22em "DM Sans",sans-serif}
