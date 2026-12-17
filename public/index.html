@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clubon party games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#12363c);--ink:light-dark(#1f3a40,#f4ecd8);--panel:light-dark(#fffaf0,#1b4850);--teal:#3aa6b4;--coral:#e2574c;--pink:#f08fb0;--lime:#d8f06a;--tile:#f3e3bd;--tink:#1f3a40;--line:light-dark(#1f3a4022,#f4ecd822);--mute:light-dark(#5a6b6e,#b9cfcf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/36px 36px;background-color:var(--bg)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:400}
+h1{font:400 clamp(48px,8vw,84px)/1 Bungee,"DM Sans",sans-serif;color:var(--coral)}
+h2{font:clamp(28px,4vw,40px)/1.05 "DM Serif Display",Georgia,serif}
+h3{font:24px/1.1 "DM Serif Display",Georgia,serif}
+p{margin:.4em 0}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;padding:6px 20px;border-radius:12px;border:2px solid var(--tink);background:var(--teal);color:#fff;font:700 18px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--tink)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--tink)}
+button.alt{background:var(--panel);color:var(--ink);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+button.pink{background:var(--coral);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+input{min-height:52px;font-size:20px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);width:100%}
+label{font-weight:700;font-size:15px;display:block;margin:12px 0 4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px 0}
+.lead{font-size:20px;max-width:30em}
+.box{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:12px}
+.tiles{display:flex;gap:.12em;flex-wrap:wrap}
+.tl{position:relative;display:grid;place-items:center;width:1.15em;aspect-ratio:1;background:var(--tile);color:var(--tink);border-radius:.12em;font:1em/1 "DM Serif Display",Georgia,serif;box-shadow:0 .08em 0 #b99d63,0 .12em .2em #0003}
+.tl:nth-child(even){transform:rotate(-3deg)}.tl:nth-child(odd){transform:rotate(2deg)}
+.tl sub{position:absolute;right:.12em;bottom:.08em;font:600 .22em "DM Sans",sans-serif}
+.art{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:center;width:100%}
+.tv{position:absolute;inset:4% 2% 30% 2%;border:3px solid var(--tink);border-radius:16px;display:grid;place-items:center;overflow:hidden;
+ background:conic-gradient(var(--teal) 25%,#fffaf0 0 50%,var(--teal) 0 75%,#fffaf0 0) 0 0/50px 50px;box-shadow:8px 8px 0 var(--coral)}
+.tv>div{background:#fffaf0;color:var(--tink);border:2px solid var(--tink);border-radius:14px;padding:10px 16px;text-align:center;font-size:clamp(30px,6vw,52px)}
+.tv span{display:block;font:700 15px "DM Sans",sans-serif;color:var(--coral);margin-bottom:6px}
+.ph{position:absolute;bottom:0;width:24%;aspect-ratio:9/17;background:var(--pink);border:3px solid var(--tink);border-radius:16px;display:grid;place-items:center}
+.ph:nth-child(3){background:var(--lime)}.ph:nth-child(4){background:var(--teal)}
+.ph i{display:block;width:56%;aspect-ratio:1;border-radius:50%;background:var(--coral);border:3px solid var(--tink);box-shadow:0 4px 0 var(--tink)}
+.err{background:var(--coral);color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0}
+.code{font-size:clamp(50px,9vw,96px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--tile);color:var(--tink);border:2px solid var(--tink);border-radius:10px;padding:2px 12px;font-weight:700}
+.chip.off{opacity:.4}
+.chip em{font:700 15px Bungee,"DM Sans",sans-serif;color:var(--coral);margin-left:8px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.game{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:6px;text-align:left;color:var(--ink);font:500 16px/1.45 "DM Sans",sans-serif;min-height:150px;align-content:start;box-shadow:0 4px 0 var(--ink)}
+.game.on{background:var(--lime);color:var(--tink);border-color:var(--tink)}
+.tag{font:700 13px "DM Sans",sans-serif;background:var(--teal);color:#fff;border-radius:6px;padding:2px 8px;justify-self:start}
+.tag.lock{background:var(--coral)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.buzz{width:min(78vw,320px);aspect-ratio:1;border-radius:50%;font-size:44px;background:var(--coral);color:#fff;border:4px solid var(--tink);box-shadow:0 12px 0 var(--tink);margin:20px auto;display:block}
+.buzz:active:not(:disabled){transform:translateY(8px);box-shadow:0 4px 0 var(--tink)}
+.big{font:400 clamp(34px,6vw,68px)/1 Bungee,"DM Sans",sans-serif;color:var(--coral)}
+ol{padding-left:1.2em;margin:.4em 0}
+.small{font-size:14px;color:var(--mute)}
+#modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}
+#modal.open{display:grid}
+#modal .box{max-width:520px;width:100%;color:var(--ink)}
+.tiers{display:grid;gap:8px;margin:12px 0}
+.tier{display:flex;justify-content:space-between;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px}
+.tier b:last-child{font-family:Bungee,"DM Sans",sans-serif;color:var(--coral)}
+.mc{--c:#FFD12E;--f:#252525;display:grid;grid-template-rows:1fr auto;width:72px;aspect-ratio:5/7;padding:6px;border-radius:10px;background:var(--c);color:var(--f);border:3px solid #F4E9D5;box-shadow:0 0 0 2px #252525,0 4px 0 2px #252525;text-align:center;font:400 12px/1.1 "DM Sans",sans-serif;min-height:0;cursor:default}
+button.mc{cursor:pointer}
+.mc b{font:400 30px/1 Bungee,sans-serif;align-self:center}
+.mc span{font-weight:700;font-size:10px}
+.mc.wild{background:#F4E9D5;background-image:conic-gradient(#FFD12E 0 25%,#75B6DA 0 50%,#D85B43 0 75%,#252525 0);background-size:26px 26px;background-repeat:no-repeat;background-position:50% 18%}
+.mc.wild b{margin-top:22px}
+.mc.bigc{width:150px;font-size:14px;padding:10px}
+.mc.bigc b{font-size:58px}.mc.bigc span{font-size:14px}.mc.bigc i{font-size:12px;margin-top:4px}
+.mc.wild.bigc{background-size:44px 44px}
+.mc.dim{opacity:.45}
+.mc:disabled{opacity:1}
+.mc.dim:disabled{opacity:.45}
+.hand{display:flex;flex-wrap:wrap;gap:12px}
+.sw{display:inline-block;background:var(--c);color:#fff;font-weight:700;padding:2px 12px;border-radius:8px;border:2px solid #252525;text-shadow:0 1px 2px #0008}
+.timer{font:400 64px/1 Bungee,sans-serif;color:#252525;background:#FFD12E;border:3px solid #252525;border-radius:14px;padding:6px 14px;min-width:2.2em;text-align:center}
+.timer.sm{font-size:34px}.timer.low{background:#D85B43;color:#fff}
+.last{font:400 13px Bungee,sans-serif;background:#D85B43;color:#fff;padding:2px 8px;border-radius:6px}
+.pend{font:400 24px Bungee,sans-serif;background:#252525;color:#FFD12E;padding:8px 14px;border-radius:10px}
+.fx{background:#75B6DA;color:#252525;padding:10px 14px;border-radius:10px;border:2px solid #252525}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.road{position:relative;background:#3b3b3b;border-radius:16px;padding:12px 12px 12px;border:3px solid #252525;display:grid;gap:0}
+.lane{position:relative;height:74px;border-bottom:3px dashed #F4E9D5aa}
+.lane:last-of-type{border-bottom:0}
+.lane.now{background:#FFD12E33}
+.car{position:absolute;top:6px;width:14%;transition:left .6s ease}
+.veh{width:100%;height:auto;display:block}
+.ln{position:absolute;left:8px;bottom:2px;color:#F4E9D5;font-size:14px;font-weight:600}
+.dest{position:absolute;right:8px;top:8px;bottom:8px;width:10px;background:repeating-linear-gradient(#F4E9D5 0 10px,#252525 0 20px);font-size:0}
+.made{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.drive{width:160px}
+.veh.win{animation:drive 1.2s ease-out}
+@keyframes drive{from{transform:translateX(-120%)}to{transform:none}}
+.res{width:100%;border-collapse:collapse}.res th,.res td{text-align:left;padding:8px;border-bottom:2px solid var(--line);vertical-align:top}
+.vpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vpick button{background:var(--panel);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;justify-items:center;font:600 13px "DM Sans",sans-serif;padding:8px;height:auto}
+.vpick button.on{background:#FFD12E;color:#252525}
+.vpick .veh{width:64px}
+.chip .veh{width:30px;display:inline-block;vertical-align:middle;margin-right:4px}
+.colb{background:var(--c);color:var(--f)}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.timer{font-size:40px}.mc.bigc{width:110px}.mc.bigc b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.veh.win{animation:none}.car{transition:none}}
+
+@media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.art{max-width:320px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none!important}}
+</style></head><body>
+<main id="app"><p>Loading Clubon…</p></main>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="net" hidden style="position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#D85B43;color:#fff;padding:6px 14px;border-radius:10px;font-weight:700;z-index:10">Reconnecting…</div>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem('mehfil.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('mehfil.'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- Config: games and the paywall placeholder ----------
+   Game slots are empty until their designs are ready. "buzzer" is a test round
+   that proves the phones reach the screen. PAYWALL.live stays false until
+   payments exist; then only the HOST unlocks, players always join free. */
+const GAMES=[
+  {id:'buzzer',name:'Buzzer test',desc:'First phone to hit the buzzer wins the point. Use it to check everyone is connected.',min:1,free:true,ready:true},
+  {id:'traffic',name:'Mumbai Traffic',desc:'Everyone\'s stuck. Someone\'s winning. Shed your cards before the traffic gets you. 2 to 8 players.',min:2,free:true,ready:true},
+  {id:'g2',name:'Game 2',desc:'Bollywood quiz. Design coming from Himani.',min:1},
+  {id:'g3',name:'Game 3',desc:'Draw and guess. Design coming from Himani.',min:2}
+];
+const PAYWALL={live:false,tiers:[['Starter','3 games','₹249'],['Plus','6 games','₹599'],['All access','Every game','₹999']],alt:'Or one bundle at ₹499: still to be decided'};
+const unlocked=g=>g.free||!PAYWALL.live||(store.get('unlocked')||[]).includes(g.id);
+
+/* ---------- State ---------- */
+let ROOM=null,R=null,role=null,code='',view='home',err='',local=false;
+let S=null,H={seen:{},peerPid:{}};       // host: public state S (sent to phones), hidden state H
+let hostSt=null,myName=store.get('name')||'',myPid=store.get('pid')||Math.random().toString(36).slice(2,10),seq=0,lookTimer=0,noHost=false,myVeh=store.get('veh')||'taxi';
+store.set('pid',myPid);
+/* ---------- Live rooms over our own server (WebSocket) ---------- */
+function wsRoom(){
+  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host;
+  let ws=null,me=null,name=null,pres={},cbs=[],last=new Map(),snap=[],joinWait=null,ready=null;
+  const send=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))};
+  function connect(){
+    ready=new Promise(res=>{
+      ws=new WebSocket(url);
+      ws.onopen=()=>{res();if(name){send({t:'join',room:name});if(Object.keys(pres).length)send({t:'pres',p:pres})}setNet(true)};
+      ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+        if(m.t==='joined'){me=m.me;if(joinWait){joinWait.res();joinWait=null}}
+        else if(m.t==='error'&&joinWait){joinWait.rej(new Error(m.code==='room_full'?'This room is full.':'Could not join that room.'));joinWait=null}
+        else if(m.t==='peers')deliver(m)};
+      ws.onclose=()=>{setNet(false);setTimeout(connect,1500)};
+    });
+  }
+  function deliver(m){
+    me=m.me;const now=new Map(),joined=[],updated=[],left=[];
+    snap=m.peers.map(p=>{const o={peer:p.peer,presence:p.presence||{},isMe:p.peer===me,sameTab:p.peer===me,kind:'viewer',guest:false,by:null};
+      const j=JSON.stringify(o.presence);now.set(p.peer,j);if(!last.has(p.peer))joined.push(o);else if(last.get(p.peer)!==j)updated.push(o);return o});
+    for(const [k] of last)if(!now.has(k))left.push({peer:k,presence:{}});
+    last=now;const ch={peers:snap,joined,updated,left};cbs.forEach(f=>f(ch));
+  }
+  connect();
+  setInterval(()=>send({t:'ping'}),25000);
+  return{async join(n){await ready;name=n;pres={};last=new Map();
+      await new Promise((res,rej)=>{joinWait={res,rej};send({t:'join',room:n});setTimeout(()=>{if(joinWait){joinWait.rej(new Error('Could not reach the server. Check your internet and try again.'));joinWait=null}},10000)});
+      return{presence(p){for(const[k,v]of Object.entries(p)){if(v===null)delete pres[k];else pres[k]=v}send({t:'pres',p});return Promise.resolve()},
+        onPeers(f){cbs.push(f);return()=>{cbs=cbs.filter(x=>x!==f)}},
+        peers:()=>snap,async leave(){name=null;cbs=[];send({t:'leave'})}}}};
+}
+let netOk=true;function setNet(v){if(netOk!==v){netOk=v;const b=document.getElementById('net');if(b)b.hidden=v}}
+const roomP=Promise.resolve().then(()=>ROOM=wsRoom()).catch(()=>null);
+const CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const makeCode=()=>Array.from({length:5},()=>CH[Math.random()*CH.length|0]).join('');
+
+async function enter(c){
+  await roomP;
+  if(!ROOM)throw new Error('Could not reach the Clubon server. Check your internet and try again.');
+  if(R){try{await R.leave()}catch{}}
+  R=await ROOM.join('room-'+c.toLowerCase());
+  R.onPeers(onPeers,e=>{err='Connection lost ('+e.code+'). Reload the page to reconnect.';render()});
+}
+
+/* ---------- Host ---------- */
+async function hostStart(d){
+  role='host';view='host';err='';
+  code=d?.code||makeCode();S=d?.S||{ph:'lobby',g:'buzzer',pl:[]};H=d?.H||{seen:{},peerPid:{}};
+  render();
+  try{await enter(code);pub()}catch(e){err=e.message;render()}
+}
+function pub(){render();if(R)R.presence({role:'host',st:S}).catch(()=>{})}
+const nm=id=>S.pl.find(p=>p.id===id)?.name||'Someone';
+
+function hostPeers(ch){
+  let changed=0;
+  for(const p of [...ch.joined,...ch.updated]){
+    const pr=p.presence;if(!pr||pr.role!=='p'||typeof pr.pid!=='string')continue;
+    const name=String(pr.name||'Player').slice(0,16),v=VEH[pr.v]?pr.v:'taxi';
+    let pl=S.pl.find(x=>x.id===pr.pid);
+    if(!pl){if(S.pl.length>=10)continue;pl={id:pr.pid,name,v,sc:0,on:1};S.pl.push(pl);changed=1}
+    else if(!pl.on||pl.name!==name||pl.v!==v){pl.on=1;pl.name=name;pl.v=v;changed=1}
+    H.peerPid[p.peer]=pr.pid;
+    const a=pr.a;
+    if(a&&typeof a.n==='number'&&a.n>(H.seen[p.peer]||0)){H.seen[p.peer]=a.n;handle(pr.pid,a);changed=1}
+  }
+  for(const p of ch.left){const pl=S.pl.find(x=>x.id===H.peerPid[p.peer]);if(pl&&pl.on){pl.on=0;changed=1}}
+  if(changed)pub();
+}
+// Every player action lands here. Each game adds its own branch.
+function handle(pid,a){
+  if(S.g==='traffic')return trAct(pid,a);
+  if(S.g==='buzzer'&&S.ph==='play'&&a.t==='buzz'&&a.r===S.b.r&&!S.b.win){
+    S.b.win=pid;const pl=S.pl.find(p=>p.id===pid);if(pl)pl.sc++;
+  }
+}
+function hostCmd(cmd,el){
+  if(cmd==='pick'){const g=GAMES.find(x=>x.id===el.dataset.g);if(!g)return;
+    if(!g.ready){openInfo(g);return}
+    if(!unlocked(g)){openPaywall();return}
+    S.g=g.id;pub()}
+  if(cmd==='start'){const g=GAMES.find(x=>x.id===S.g);if(S.pl.filter(p=>p.on).length<g.min)return;
+    if(S.g==='traffic'){trStart();pub();return}
+    S.ph='play';if(S.g==='buzzer')S.b={r:1,win:null};pub()}
+  if(cmd==='again'){trStart();pub()}
+  if(cmd==='next'){S.b={r:S.b.r+1,win:null};pub()}
+  if(cmd==='lobby'){S.ph='lobby';pub()}
+  if(cmd==='kick'){S.pl=S.pl.filter(p=>p.id!==el.dataset.id);pub()}
+  if(cmd==='reset'){S.pl.forEach(p=>p.sc=0);pub()}
+}
+
+/* ---------- Player ---------- */
+async function joinRoom(name,c){
+  name=String(name||'').trim().slice(0,16);c=String(c||'').trim().toUpperCase();
+  if(!name){err='Type your name.';render();return}
+  if(!/^[A-Z0-9]{5}$/.test(c)){err='The room code has 5 letters.';render();return}
+  role='p';view='player';myName=name;code=c;err='';hostSt=null;noHost=false;store.set('name',name);
+  render();
+  try{await enter(c);await R.presence({role:'p',pid:myPid,name,v:myVeh,a:null})}
+  catch(e){err=e.message;view='home';role=null;render();return}
+  clearTimeout(lookTimer);lookTimer=setTimeout(()=>{if(!hostSt){noHost=true;render()}},6000);
+}
+function act(a){if(local){handle(myPid,a);sentK=-1;pub();return}if(!R)return;seq++;R.presence({a:{...a,n:seq}}).catch(()=>{})}
+function playerPeers(ch){
+  const h=ch.peers.find(p=>p.presence?.role==='host');
+  const st=h?h.presence.st:null;
+  if(JSON.stringify(st)!==JSON.stringify(hostSt)){hostSt=st;if(st)noHost=false;render()}
+}
+function onPeers(ch){role==='host'?hostPeers(ch):playerPeers(ch)}
+
+/* ---------- Mumbai Traffic (design: Himani, v1.1) ---------- */
+const TC={Y:['Peeli','#FFD12E','#252525'],B:['Neeli','#75B6DA','#252525'],R:['Laal','#D85B43','#fff'],K:['Kaali','#252525','#F4E9D5']};
+const SPEC={D:['Andheri Flyover','+2','Bas 5 minute aur.'],S:['Western Express Highway','Skip','Express sirf naam mein.'],V:['Sea Link','Reverse','U-turn le lo, boss.'],W:['Signal Breakdown','Wild','Ab tum decide karo.'],F:['Mumbai Monsoon','+4','Road hai ya swimming pool?']};
+const REACT=['Pothole: Surprise! Suspension gaya.','Auto wala: Meter se? Aaj nahi.','Waterlogging: Road hai ya talaab?','Signal pe signal: Teen signal, zero movement.','Wrong-side driver: Rules are optional, apparently.','Road construction: Agle 6 mahine yahin milenge.','VIP convoy: Aaj sab rukenge.','Baraat: Baraat ko right of way chahiye.'];
+const react=()=>REACT[Math.random()*REACT.length|0];
+const VEH={taxi:'Kaali-peeli taxi',auto:'Auto-rickshaw',scooter:'Scooter',bike:'Motorcycle',bus:'City bus',car:'Compact car'};
+const VSVG={
+ taxi:'<rect x="4" y="18" width="56" height="12" rx="4" fill="#252525"/><path d="M15 18l7-10h20l7 10z" fill="#FFD12E" stroke="#252525" stroke-width="2"/><rect x="27" y="3" width="10" height="4" fill="#FFD12E" stroke="#252525"/>',
+ auto:'<path d="M10 30V17Q10 6 26 6h13q9 0 11 11v13z" fill="#252525"/><rect x="10" y="20" width="40" height="10" fill="#FFD12E"/><path d="M40 10h6l3 8h-9z" fill="#75B6DA"/>',
+ scooter:'<path d="M12 30h32l7-15h-6l-4 9H20z" fill="#75B6DA" stroke="#252525" stroke-width="2"/><rect x="18" y="19" width="14" height="4" rx="2" fill="#252525"/><path d="M49 15l-2-8h6" stroke="#252525" stroke-width="3" fill="none"/>',
+ bike:'<path d="M16 28l8-10h16l8 10z" fill="#D85B43" stroke="#252525" stroke-width="2"/><rect x="22" y="13" width="14" height="5" rx="2" fill="#252525"/><path d="M44 18l4-9h6" stroke="#252525" stroke-width="3" fill="none"/>',
+ bus:'<rect x="2" y="5" width="60" height="25" rx="4" fill="#D85B43" stroke="#252525" stroke-width="2"/><g fill="#F4E9D5"><rect x="7" y="9" width="9" height="8"/><rect x="19" y="9" width="9" height="8"/><rect x="31" y="9" width="9" height="8"/><rect x="43" y="9" width="14" height="8"/></g>',
+ car:'<path d="M4 30v-9q0-3 4-4l8-7h24l10 7q8 1 10 4v9z" fill="#75B6DA" stroke="#252525" stroke-width="2"/><path d="M20 13h8v5h-12zM32 13h7l6 5H32z" fill="#F4E9D5"/>'};
+const wheels=v=>v==='auto'?'<circle cx="18" cy="32" r="5"/><circle cx="48" cy="32" r="5"/>':v==='bike'?'<circle cx="14" cy="31" r="7"/><circle cx="50" cy="31" r="7"/>':'<circle cx="16" cy="32" r="5"/><circle cx="48" cy="32" r="5"/>';
+const veh=(v,cls='')=>{v=VEH[v]?v:'taxi';return `<svg class="veh ${cls}" viewBox="0 0 64 40" role="img" aria-label="${VEH[v]}">${VSVG[v]}<g fill="#252525" stroke="#F4E9D5" stroke-width="2">${wheels(v)}</g></svg>`};
+const VAL=c=>/[0-9]/.test(c[1])?+c[1]:c[1]==='W'?40:c[1]==='F'?50:20;
+const cardName=c=>{const sp=SPEC[c[1]];return (c[0]==='X'?'':TC[c[0]][0]+' ')+(sp?sp[0]:c[1])};
+function card(c,o={}){
+  const w=c[0]==='X',sp=SPEC[c[1]],t=o.btn?'button':'div',[cn,bg,fg]=w?['','#F4E9D5','#252525']:TC[c[0]];
+  return `<${t} class="mc${w?' wild':''}${o.big?' bigc':''}${o.dim?' dim':''}" style="--c:${bg};--f:${fg}" ${o.btn?`data-c="tcard" data-i="${o.i}" ${o.dis?'disabled':''}`:''} aria-label="${esc(cardName(c))}">
+  <b>${sp?sp[1]:c[1]}</b><span>${sp?sp[0]:cn}</span>${o.big&&sp?`<i>${sp[2]}</i>`:''}</${t}>`;
+}
+const playable=(c,t)=>t.pend?(t.pend.type==='D'?c[1]==='D':c==='XF'):(c[0]==='X'||c[0]===t.col||c[1]===t.top[1]);
+
+function trDraw(n){const T=H.tr,o=[];for(let i=0;i<n;i++){if(!T.deck.length){T.deck=shuf(T.pile);T.pile=[]}if(!T.deck.length)break;o.push(T.deck.pop())}return o}
+function trStart(){
+  const deck=[];
+  for(const c of 'YBRK'){deck.push(c+'0');for(let n=1;n<=9;n++)deck.push(c+n,c+n);for(const r of 'DSV')deck.push(c+r,c+r)}
+  for(let i=0;i<4;i++)deck.push('XW','XF');
+  H.tr={deck:shuf(deck),pile:[],at:0};
+  const order=S.pl.filter(p=>p.on).slice(0,8).map(p=>p.id),hands={};
+  order.forEach(id=>hands[id]=trDraw(7));
+  let top;while(!/^[YBRK][0-9]$/.test(top=H.tr.deck.pop()))H.tr.deck.unshift(top);
+  S.g='traffic';S.ph='play';
+  S.t={order,hands,top,col:top[0],dir:1,turn:Math.random()*order.length|0,k:0,drew:0,pend:null,left:15,bonus:0,fx:null,log:'Traffic is moving. Get rid of all your cards first.',win:null,res:null};
+  trTurnStart();
+}
+const tCur=()=>S.t.order[S.t.turn];
+function trTurnStart(){const t=S.t,pl=S.pl.find(p=>p.id===tCur());t.left=pl&&pl.on?15:3;t.drew=0;H.tr.at=Date.now();t.k++}
+function trNext(steps){const t=S.t,n=t.order.length;t.turn=((t.turn+t.dir*steps)%n+n)%n;t.bonus=0;trTurnStart()}
+function trAct(pid,a){
+  const t=S.t;if(S.ph!=='play'||!t||t.win||a.k!==t.k||tCur()!==pid)return;
+  const hand=t.hands[pid];
+  if(a.t==='take'){if(!t.pend)return;const n=t.pend.n;hand.push(...trDraw(n));t.pend=null;t.fx=null;t.log=nm(pid)+' takes '+n+' cards and sits out.';trNext(1);return}
+  if(a.t==='draw'){
+    if(t.pend||t.drew||hand.some(c=>playable(c,t)))return;
+    const [c]=trDraw(1);if(c)hand.push(c);t.drew=1;t.k++;
+    if(!c||!playable(c,t)){t.log=nm(pid)+' drew a card. '+react();trNext(1)}else t.log=nm(pid)+' drew a card they can play.';
+    return}
+  if(a.t==='keep'){if(!t.drew)return;t.log=nm(pid)+' kept the card.';trNext(1);return}
+  if(a.t!=='play')return;
+  const i=a.i;if(!Number.isInteger(i)||i<0||i>=hand.length)return;
+  if(t.drew&&i!==hand.length-1)return;          // after a draw, only the drawn card may be played
+  const c=hand[i];if(!playable(c,t))return;
+  const fast=!t.bonus&&Date.now()-H.tr.at<=5000;
+  hand.splice(i,1);H.tr.pile.push(t.top);t.top=c;
+  t.col=c[0]==='X'?(typeof a.s==='string'&&/^[YBRK]$/.test(a.s)?a.s:'Y'):c[0];
+  const r=c[1];let steps=1,txt=nm(pid)+' played '+cardName(c)+(c[0]==='X'?', colour now '+TC[t.col][0]:'');
+  if(r==='D'||r==='F')t.pend={type:r,n:(t.pend?.n||0)+(r==='D'?2:4)};
+  if(r==='S')steps=2;
+  if(r==='V'){t.dir*=-1;if(t.order.length===2)steps=2}
+  t.fx=SPEC[r]?c:null;
+  if(!hand.length)return trEnd(pid);
+  if(fast&&!'DFSV'.includes(r)){t.bonus=1;t.drew=0;t.left=15;H.tr.at=Date.now();t.k++;t.log=txt+'. Under 5 seconds: extra turn!';return}
+  t.log=txt+(t.pend?'. Next player: stack or take '+t.pend.n+'.':'');trNext(steps);
+}
+function trTick(){
+  const t=S.t;if(S.g!=='traffic'||S.ph!=='play'||!t||t.win)return;
+  if(--t.left>0)return pub();
+  const pid=tCur();let msg=nm(pid)+' ran out of time and loses the turn.';
+  if(t.pend){t.hands[pid].push(...trDraw(t.pend.n));msg=nm(pid)+' ran out of time and takes '+t.pend.n+' cards.';t.pend=null;t.fx=null}
+  t.log=msg+' '+react();trNext(1);pub();
+}
+function trEnd(pid){
+  const t=S.t;t.win=pid;t.pend=null;
+  const rows=t.order.filter(id=>id!==pid).map(id=>{const h=t.hands[id];return{id,n:h.length,v:h.reduce((s,c)=>s+VAL(c),0),
+    br:h.map(c=>SPEC[c[1]]?SPEC[c[1]][0]+' '+VAL(c):c[1]).join(', '),r:react()}}).sort((a,b)=>a.v-b.v);
+  t.res={pts:rows.reduce((s,r)=>s+r.v,0),rows};t.log=nm(pid)+' made it!';t.k++;
+}
+const vOf=(st,id)=>st.pl.find(p=>p.id===id)?.v;
+const nmOf=(st,id)=>st.pl.find(p=>p.id===id)?.name||'Someone';
+function trResults(st,isHost){
+  const t=st.t,r=t.res;
+  return `<div class="made"><div class="drive">${veh(vOf(st,t.win),'win')}</div><div><div class="big">YOU MADE IT!</div>
+  <h2>${esc(nmOf(st,t.win))} wins ${r.pts} points</h2></div></div>
+  <table class="res"><thead><tr><th>Player</th><th>Cards left</th><th>Points to winner</th><th>Breakdown</th></tr></thead><tbody>
+  ${r.rows.map(x=>`<tr><td>${esc(nmOf(st,x.id))}<div class="small">${esc(x.r)}</div></td><td>${x.n}</td><td>${x.v}</td><td class="small">${esc(x.br)}</td></tr>`).join('')}</tbody></table>
+  ${isHost?'<div class="row" style="margin-top:16px"><button class="pink" data-c="again">Play again</button><button class="alt" data-c="lobby">Exit to games</button></div>':'<p class="small">The host can start a rematch.</p>'}`;
+}
+function trHost(){
+  const t=S.t,cur=tCur();
+  const top=`<div class="row" style="justify-content:space-between"><div><span class="small">Room</span> <b>${esc(code)}</b> · <b>Mumbai Traffic</b></div><button class="alt" data-c="lobby">Exit</button></div>`;
+  if(t.win)return top+trResults(S,true);
+  const lanes=t.order.map((id,i)=>{const n=t.hands[id].length,p=Math.max(0,1-Math.min(n,10)/10)*86;
+    return `<div class="lane${i===t.turn?' now':''}"><div class="car" style="left:${p}%">${veh(vOf(S,id))}</div>
+    <span class="ln">${esc(nmOf(S,id))} · ${n} card${n===1?'':'s'}${n===1?' <b class="last">LAST CARD</b>':''}${S.pl.find(p=>p.id===id)?.on?'':' · offline'}</span></div>`}).join('');
+  const fx=t.fx?SPEC[t.fx[1]]:null;
+  return top+`<div class="tgrid"><div class="road">${lanes}<div class="dest">Destination</div></div>
+  <div class="stack" style="align-content:start">
+    <div class="row" style="justify-content:space-between"><div><div class="small">Turn</div><h2>${esc(nmOf(S,cur))}${t.bonus?' <span class="tag">Extra turn</span>':''}</h2></div>
+    <div class="timer${t.left<=5?' low':''}">${t.left}</div></div>
+    <div class="row">${card(t.top,{big:1})}<div class="stack"><span class="small">Colour</span><span class="sw" style="--c:${TC[t.col][1]}">${TC[t.col][0]}</span>
+      <span class="small">Direction ${t.dir>0?'clockwise →':'← anticlockwise'}</span></div></div>
+    ${t.pend?`<div class="pend">${t.pend.type==='D'?'Andheri Flyover':'Mumbai Monsoon'} stack: +${t.pend.n}</div>`:''}
+    ${fx?`<div class="fx"><b>${fx[0]}</b> “${fx[2]}”</div>`:''}
+    <p>${esc(t.log)}</p></div></div>`;
+}
+let wildIdx=null,sentK=-1;
+function trPlayer(st){
+  const t=st.t,mine=t.hands[myPid];
+  if(t.win)return trResults(st,false);
+  if(!mine)return '<p style="text-align:center;padding:40px 0">This game started without you. You can join the rematch.</p>';
+  const my=t.order[t.turn]===myPid,lock=sentK===t.k,can=mine.map(c=>my&&playable(c,t)&&(!t.drew||c===mine[mine.length-1]));
+  if(!my||lock)wildIdx=null;
+  const others=t.order.filter(id=>id!==myPid).map(id=>`${esc(nmOf(st,id))} ${t.hands[id].length}`).join(' · ');
+  let ctl='';
+  if(my&&!lock){
+    if(t.pend)ctl=`<button class="pink" data-c="take">Take ${t.pend.n} cards</button>`;
+    else if(t.drew)ctl=`<button class="alt" data-c="keep">Keep it, end turn</button>`;
+    else if(!can.some(Boolean))ctl=`<button class="pink" data-c="draw">Draw a card</button>`;
+  }
+  const pick=wildIdx!==null?`<div class="box stack"><b>Pick the next colour</b><div class="row">${Object.entries(TC).map(([k,v])=>`<button class="colb" style="--c:${v[1]};--f:${v[2]}" data-c="wcol" data-s="${k}">${v[0]}</button>`).join('')}</div></div>`:'';
+  return `<div class="row" style="justify-content:space-between;margin-top:10px">
+    <div><h2 style="font-size:28px">${my?(lock?'Sent…':t.bonus?'Extra turn!':'Your turn'):esc(nmOf(st,t.order[t.turn]))+"'s turn"}</h2>
+    <span class="small">${t.pend?(my?'Stack a matching card or take '+t.pend.n:'Stack building: +'+t.pend.n):my?'Play a matching card':'Wait for your turn'}</span></div>
+    <div class="timer sm${t.left<=5?' low':''}">${t.left}</div></div>
+  <div class="row" style="margin:10px 0">${card(t.top)}<span class="sw" style="--c:${TC[t.col][1]}">${TC[t.col][0]}</span>${mine.length===1?'<b class="last">LAST CARD</b>':''}</div>
+  ${pick}
+  <div class="hand">${mine.map((c,i)=>card(c,{btn:1,i,dis:!can[i]||lock,dim:my&&!can[i]})).join('')}</div>
+  <div class="row" style="margin-top:12px">${ctl}</div>
+  <p class="small">${others}</p>`;
+}
+
+/* ---------- Views ---------- */
+function home(){
+  return `<section class="hero">
+  <div class="stack">
+    <h1>Clubon</h1>
+    <p class="lead">Party games for the whole room. One screen hosts, everyone plays on their own phone. No app to install.</p>
+    ${err?`<div class="err">${esc(err)}</div>`:''}
+    <div class="box">
+      <h2 style="font-size:26px">Join a game</h2>
+      <form id="joinf">
+        <label for="jn">Your name</label><input id="jn" maxlength="16" autocomplete="nickname" value="${esc(myName)}">
+        <label for="jc">Room code</label><input id="jc" maxlength="5" value="${esc((location.hash.slice(1).match(/^[A-Za-z0-9]{5}$/)||[""])[0].toUpperCase())}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em">
+        <div class="row" style="margin-top:14px"><button class="pink" type="submit">Join</button></div>
+      </form>
+    </div>
+    <div class="row"><button class="alt" data-c="host">Host on this screen</button><span class="small">Use the TV or laptop everyone can see.</span></div>
+    <div class="box stack" style="box-shadow:6px 6px 0 var(--coral)"><b>Test on one screen</b><span class="small">No phones or sign-in needed. Players take turns on this device; the hand shown is whoever's turn it is.</span>
+      <div class="row">${[2,3,4].map(n=>`<button class="alt" data-c="local" data-n="${n}">${n} players</button>`).join('')}</div></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="tv"><div><span>ROOM CODE</span>${tiles('K7RMA')}</div></div>
+    <div class="ph" style="left:4%"><i></i></div><div class="ph" style="left:38%;bottom:4%"><i></i></div><div class="ph" style="left:72%"><i></i></div>
+  </div></section>
+  <section class="box"><h2 style="font-size:24px">How it works</h2><ol>
+  <li>The host opens Clubon on the big screen and taps Host. A 5-letter room code appears.</li>
+  <li>Friends open the same page on their phones, type their name and the code.</li>
+  <li>The host picks a game. Phones become the controllers; the big screen shows the game.</li></ol>
+  </section>`;
+}
+const PTS={A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,J:8,K:5,M:3,N:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10};
+const tiles=w=>`<span class="tiles" aria-label="${esc(w)}">${[...w].map(c=>`<span class="tl">${esc(c)}<sub>${PTS[c]??''}</sub></span>`).join('')}</span>`;
+const chips=pl=>`<div class="chips">${pl.map(p=>`<span class="chip${p.on?'':' off'}">${p.v?veh(p.v):''}${esc(p.name)}<em>${p.sc}</em></span>`).join('')||'<span class="small">No one yet.</span>'}</div>`;
+
+function hostView(){
+  const g=GAMES.find(x=>x.id===S.g),on=S.pl.filter(p=>p.on).length;
+  const head=`<div class="row" style="justify-content:space-between"><div><div class="small">Room code</div><div class="code">${tiles(code)}</div></div>
+    <div style="max-width:22em;font-size:20px">On your phone go to <b>${esc(location.host)}</b> and type the code.</div></div>${err?`<div class="err">${esc(err)}</div>`:''}`;
+  if(S.ph==='lobby')return head+`<div class="grid2">
+    <div class="stack"><h2>Pick a game</h2><div class="games">${GAMES.map(x=>`<button class="game${x.id===S.g?' on':''}" data-c="pick" data-g="${x.id}">
+      <span class="tag${unlocked(x)?'':' lock'}">${x.ready?(x.free?'Free':unlocked(x)?'Unlocked':'Locked'):'Being designed'}</span>
+      <h3>${esc(x.name)}</h3><span>${esc(x.desc)}</span></button>`).join('')}</div>
+      <div class="row"><button class="alt" data-c="packs">See game packs</button><span class="small">Only the host pays. Friends always join free.</span></div></div>
+    <div class="box stack"><h2 style="font-size:26px">Players (${on})</h2>${chips(S.pl)}
+      <button class="pink" data-c="start" ${on<g.min?'disabled':''}>Start ${esc(g.name)}</button>
+      ${on<g.min?`<span class="small">Needs at least ${g.min} player${g.min>1?'s':''} on their phone.</span>`:''}
+      ${S.pl.some(p=>p.sc)?'<button class="alt" data-c="reset">Reset scores</button>':''}</div></div>`;
+  if(S.g==='buzzer'){const w=S.b.win;
+    return `<div class="row" style="justify-content:space-between"><div><span class="small">Room</span> <b>${esc(code)}</b> · Buzzer test, round ${S.b.r}</div><button class="alt" data-c="lobby">Back to games</button></div>
+    <div style="text-align:center;padding:40px 0"><div class="big">${w?esc(nm(w))+' buzzed first':'Buzzers ready…'}</div>
+    <p class="lead" style="margin:10px auto">${w?'One point. Tap Next round to go again.':'First phone to hit the buzzer wins.'}</p>
+    ${w?'<button class="pink" data-c="next">Next round</button>':''}</div>${chips([...S.pl].sort((a,b)=>b.sc-a.sc))}`;}
+  if(S.g==='traffic'&&S.t)return trHost();
+  return head;
+}
+
+function playerView(){
+  const top=`<div class="row" style="justify-content:space-between"><b>${esc(myName)}</b><span class="small">Room ${esc(code)}</span></div>${err?`<div class="err">${esc(err)}</div>`:''}`;
+  const st=hostSt;
+  if(!st)return top+`<div style="padding:40px 0;text-align:center"><h2>${noHost?'No room with that code':'Finding room '+esc(code)+'…'}</h2>
+    ${noHost?'<p>Check the code on the big screen, or ask the host to open it.</p><button class="alt" data-c="leave">Change code</button>':''}</div>`;
+  if(!st.pl.some(p=>p.id===myPid))return top+`<div style="padding:40px 0;text-align:center"><h2>Joining…</h2><p class="small">If this takes long, the room may be full (10 players).</p></div>`;
+  if(st.ph==='lobby'){const g=GAMES.find(x=>x.id===st.g);
+    return top+`<div style="padding:20px 0 10px;text-align:center"><h2>You're in</h2><p class="lead" style="margin:8px auto">Watch the big screen. The host is picking a game${g?': '+esc(g.name)+' selected':''}.</p></div>
+    <div class="box stack" style="margin-bottom:14px"><b>Pick your vehicle</b><div class="vpick">${Object.entries(VEH).map(([k,n])=>`<button class="${k===myVeh?'on':''}" data-c="veh" data-v="${k}">${veh(k)}${n}</button>`).join('')}</div></div>${chips(st.pl)}`;}
+  if(st.g==='traffic'&&st.t)return top+trPlayer(st);
+  if(st.g==='buzzer'){const w=st.b.win,me=w===myPid;
+    return top+`<p style="text-align:center;margin-top:20px">${w?(me?'<b>You got it.</b>':esc(st.pl.find(p=>p.id===w)?.name||'Someone')+' was faster.'):'Round '+st.b.r+'. Hit it.'}</p>
+    <button class="buzz" data-c="buzz" ${w?'disabled':''}>${w?(me?'Yes!':'Missed'):'BUZZ'}</button>`;}
+  return top+`<p style="text-align:center;padding:40px 0">Look at the big screen.</p>`;
+}
+
+function render(){
+  if(local&&S?.g==='traffic'&&S.t&&S.ph==='play'&&!S.t.win){myPid=S.t.order[S.t.turn];
+    app.innerHTML=hostView()+`<div class="box" style="margin-top:24px;max-width:560px;box-shadow:6px 6px 0 var(--coral)"><div class="small">Phone of</div><h2>${esc(nm(myPid))}</h2>${trPlayer(S)}</div>`;return}
+  app.innerHTML=view==='host'?hostView():view==='player'?playerView():home();
+  const f=$('#joinf');
+  if(f)f.addEventListener('submit',e=>{e.preventDefault();joinRoom($('#jn').value,$('#jc').value)});
+}
+
+/* ---------- Paywall placeholder ---------- */
+function openPaywall(){
+  modal.innerHTML=`<div class="box"><h2 style="font-size:28px">Game packs</h2>
+  <p>Payments aren't live yet. When they are, the host pays once for lifetime access, and everyone they invite plays free.</p>
+  <div class="tiers">${PAYWALL.tiers.map(t=>`<div class="tier"><span><b>${t[0]}</b> · ${t[1]}</span><b>${t[2]}</b></div>`).join('')}</div>
+  <p class="small">${esc(PAYWALL.alt)}. One-time price, lifetime access. Prices are placeholders.</p>
+  <div class="row"><button data-c="close">Close</button></div></div>`;
+  modal.classList.add('open');
+}
+function openInfo(g){
+  modal.innerHTML=`<div class="box"><h2 style="font-size:28px">${esc(g.name)} is being designed</h2><p>${esc(g.desc)}</p><p class="small">It plugs into this room once the rules are written. The buzzer test works today.</p><div class="row"><button data-c="close">Close</button></div></div>`;
+  modal.classList.add('open');
+}
+
+/* ---------- Clicks ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-c]');if(!el)return;const c=el.dataset.c;
+  if(c==='close'){modal.classList.remove('open');return}
+  if(c==='packs'){openPaywall();return}
+  if(c==='host'){hostStart();return}
+  if(c==='local'){const n=+el.dataset.n,names=['Asha','Bunty','Chintu','Dolly'],vs=['taxi','auto','scooter','bus'];
+    local=true;role='host';view='host';code='LOCAL';H={seen:{},peerPid:{}};
+    S={ph:'lobby',g:'traffic',pl:names.slice(0,n).map((name,i)=>({id:'local'+i,name,v:vs[i],sc:0,on:1}))};
+    trStart();pub();return}
+  if(c==='leave'){if(R)R.leave().catch(()=>{});R=null;view='home';role=null;render();return}
+  if(c==='buzz'){el.disabled=true;act({t:'buzz',r:hostSt?.b?.r});return}
+  if(c==='veh'){myVeh=el.dataset.v;store.set('veh',myVeh);if(R)R.presence({v:myVeh}).catch(()=>{});render();return}
+  if((role==='p'&&hostSt?.t)||(local&&S?.t)){const t=local?S.t:hostSt.t;
+    const send=a=>{sentK=t.k;wildIdx=null;act({...a,k:t.k});render()};
+    if(c==='tcard'){const i=+el.dataset.i,cd=t.hands[myPid]?.[i];if(!cd)return;if(cd[0]==='X'){wildIdx=i;render();return}send({t:'play',i});return}
+    if(c==='wcol'&&wildIdx!==null){send({t:'play',i:wildIdx,s:el.dataset.s});return}
+    if(c==='draw'||c==='take'||c==='keep'){send({t:c});return}
+  }
+  if(role==='host')hostCmd(c,el);
+});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+setInterval(()=>{if(role==='host'&&S)trTick()},1000);
+/* ---------- Survive a new version: keep the room going ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot(()=>local?{}:role==='host'?{role,code,S,H}:role==='p'?{role,code,myName}:{});
+const boot=d=>{if(d?.role==='host'&&d.S)hostStart(d);else if(d?.role==='p'&&d.code)joinRoom(d.myName,d.code);else render()};
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body></html>
